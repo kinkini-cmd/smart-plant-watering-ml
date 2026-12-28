@@ -1,0 +1,77 @@
+{
+  "model": "SimpleImputer + ExtraTreesClassifier",
+  "data": "data\\processed\\tomato_valve_benchmark.csv",
+  "feature_names": [
+    "electrical_conductivity",
+    "humidity",
+    "temperature",
+    "line",
+    "electrical_conductivity_mean3",
+    "electrical_conductivity_delta2",
+    "electrical_conductivity_missing",
+    "humidity_mean3",
+    "humidity_delta2",
+    "humidity_missing",
+    "temperature_mean3",
+    "temperature_delta2",
+    "temperature_missing",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "feature_note": "Sensor rolling means and two-reading changes use only current and past rows within season and line.",
+  "train_season": 2024,
+  "available_2024_rows": 182153,
+  "model_fit_rows": 145722,
+  "model_fit_label_counts": {
+    "0": 144982,
+    "1": 740
+  },
+  "validation_period": {
+    "timestamp_start": "2024-08-23T21:28:53.252000+00:00",
+    "timestamp_end": "2024-09-23T13:27:31.453000+00:00",
+    "rows": 36431,
+    "label_counts": {
+      "0": 36315,
+      "1": 116
+    },
+    "threshold_selection_target_recall": 0.95,
+    "selected_threshold": 0.038062144051692885,
+    "metrics_at_selected_threshold": {
+      "precision": 0.01020595807282089,
+      "recall": 0.9568965517241379,
+      "f1": 0.02019650655021834
+    }
+  },
+  "test_season": 2025,
+  "test_period": {
+    "timestamp_start": "2025-05-31T22:00:07.298000+00:00",
+    "timestamp_end": "2025-11-03T10:03:52.195000+00:00",
+    "metrics": {
+      "rows": 193061,
+      "positive_rows": 592,
+      "negative_rows": 192469,
+      "positive_rate": 0.003066388343580526,
+      "threshold": 0.038062144051692885,
+      "precision": 0.01062838753387534,
+      "recall": 0.847972972972973,
+      "f1": 0.020993643358982936,
+      "pr_auc": 0.02360570386772752,
+      "roc_auc": 0.8753986514219979,
+      "confusion_matrix": {
+        "tp": 502,
+        "fp": 46730,
+        "fn": 90,
+        "tn": 145739
+      },
+      "false_alerts_per_day": 300.50943910985114,
+      "total_alerts_per_day": 303.7376808910013
+    }
+  },
+  "limitations": [
+    "The saved model is fit on the early 2024 segment; the later 2024 segment selects its threshold, and 2025 remains untouched for evaluation.",
+    "Sensor trends are based on row order within each line and season.",
+    "The test class is rare, so precision and false alerts per day should be reviewed alongside recall."
+  ]
+}

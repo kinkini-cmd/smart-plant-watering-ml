@@ -1,0 +1,82 @@
+{
+  "model": "ANN (MLPClassifier; hidden layers 32, 16)",
+  "training_iterations": 149,
+  "training_max_iterations": 250,
+  "training_converged": true,
+  "data": "data\\processed\\tomato_valve_benchmark.csv",
+  "feature_names": [
+    "electrical_conductivity",
+    "humidity",
+    "temperature",
+    "line",
+    "electrical_conductivity_mean3",
+    "electrical_conductivity_delta2",
+    "electrical_conductivity_missing",
+    "humidity_mean3",
+    "humidity_delta2",
+    "humidity_missing",
+    "temperature_mean3",
+    "temperature_delta2",
+    "temperature_missing",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "training_seasons": [
+    2023,
+    2024
+  ],
+  "test_season": 2025,
+  "split_note": "Fit includes 2023-2024 and 2025 before July 15; validation is July 15-31; unseen test is August 2025. September-November has no positive events in this dataset.",
+  "model_fit_rows_before_oversampling": 275603,
+  "model_fit_label_counts_before_oversampling": {
+    "0": 274030,
+    "1": 1573
+  },
+  "model_fit_rows_after_bounded_balancing": 4000,
+  "balanced_training_rows_per_class": 2000,
+  "validation_rows": 23844,
+  "validation_label_counts": {
+    "0": 23662,
+    "1": 182
+  },
+  "validation_threshold_selection": "maximize F1 on 2024 validation data",
+  "selected_threshold": 0.876218167138641,
+  "validation_metrics_at_selected_threshold": {
+    "precision": 0.056847545219638244,
+    "recall": 0.12087912087912088,
+    "f1": 0.0773286467486819,
+    "accuracy": 0.9779818822345244,
+    "false_alerts": 365
+  },
+  "test_period": {
+    "timestamp_start": "2025-08-01T00:00:54.008000+00:00",
+    "timestamp_end": "2025-08-31T23:59:50.686000+00:00",
+    "metrics": {
+      "rows": 41185,
+      "positive_rows": 316,
+      "negative_rows": 40869,
+      "positive_rate": 0.007672696370037635,
+      "threshold": 0.876218167138641,
+      "precision": 0.0007686395080707148,
+      "recall": 0.0031645569620253164,
+      "f1": 0.0012368583797155227,
+      "pr_auc": 0.01651651819923193,
+      "roc_auc": 0.776447345965854,
+      "confusion_matrix": {
+        "tp": 1,
+        "fp": 1300,
+        "fn": 315,
+        "tn": 39569
+      },
+      "false_alerts_per_day": 41.93647532164364,
+      "total_alerts_per_day": 41.968734148814136
+    }
+  },
+  "limitations": [
+    "Training uses a bounded balanced sample from 2023 and early 2024; validation and test class ratios are real.",
+    "Threshold selected on July 15-31, 2025; August 2025 is held out for final evaluation.",
+    "A large validation-to-test change indicates year-to-year distribution shift."
+  ]
+}

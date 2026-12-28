@@ -1,0 +1,378 @@
+{
+  "model": "SimpleImputer + ExtraTreesClassifier",
+  "data": "data\\processed\\tomato_valve_benchmark.csv",
+  "feature_names": [
+    "electrical_conductivity",
+    "humidity",
+    "temperature",
+    "line",
+    "electrical_conductivity_mean3",
+    "electrical_conductivity_delta2",
+    "electrical_conductivity_missing",
+    "humidity_mean3",
+    "humidity_delta2",
+    "humidity_missing",
+    "temperature_mean3",
+    "temperature_delta2",
+    "temperature_missing",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "feature_note": "Sensor rolling means and two-reading changes use only current and past rows within season and line.",
+  "train_season": 2024,
+  "available_2023_2024_rows": 230047,
+  "model_fit_rows": 193616,
+  "model_fit_label_counts": {
+    "0": 192253,
+    "1": 1363
+  },
+  "validation_period": {
+    "timestamp_start": "2024-08-23T21:28:53.252000+00:00",
+    "timestamp_end": "2024-09-23T13:27:31.453000+00:00",
+    "rows": 36431,
+    "label_counts": {
+      "0": 36315,
+      "1": 116
+    },
+    "threshold_selection_method": "maximize F1 on 2024 validation data (balances precision and recall)",
+    "threshold_comparison": [
+      {
+        "rows": 36431,
+        "positive_rows": 116,
+        "negative_rows": 36315,
+        "positive_rate": 0.0031841014520600586,
+        "threshold": 0.063,
+        "precision": 0.008573540280857354,
+        "recall": 1.0,
+        "f1": 0.017001319067858713,
+        "pr_auc": 0.15497547184370772,
+        "roc_auc": 0.9619986991221448,
+        "confusion_matrix": {
+          "tp": 116,
+          "fp": 13414,
+          "fn": 0,
+          "tn": 22901
+        },
+        "grouped_alerts_30min": 284
+      },
+      {
+        "rows": 36431,
+        "positive_rows": 116,
+        "negative_rows": 36315,
+        "positive_rate": 0.0031841014520600586,
+        "threshold": 0.08,
+        "precision": 0.01126103276859085,
+        "recall": 0.9568965517241379,
+        "f1": 0.022260102276145593,
+        "pr_auc": 0.15497547184370772,
+        "roc_auc": 0.9619986991221448,
+        "confusion_matrix": {
+          "tp": 111,
+          "fp": 9746,
+          "fn": 5,
+          "tn": 26569
+        },
+        "grouped_alerts_30min": 274
+      },
+      {
+        "rows": 36431,
+        "positive_rows": 116,
+        "negative_rows": 36315,
+        "positive_rate": 0.0031841014520600586,
+        "threshold": 0.1,
+        "precision": 0.015472779369627506,
+        "recall": 0.9310344827586207,
+        "f1": 0.030439684329199548,
+        "pr_auc": 0.15497547184370772,
+        "roc_auc": 0.9619986991221448,
+        "confusion_matrix": {
+          "tp": 108,
+          "fp": 6872,
+          "fn": 8,
+          "tn": 29443
+        },
+        "grouped_alerts_30min": 235
+      },
+      {
+        "rows": 36431,
+        "positive_rows": 116,
+        "negative_rows": 36315,
+        "positive_rate": 0.0031841014520600586,
+        "threshold": 0.5262483885102124,
+        "precision": 0.2647058823529412,
+        "recall": 0.23275862068965517,
+        "f1": 0.24770642201834864,
+        "pr_auc": 0.15497547184370772,
+        "roc_auc": 0.9619986991221448,
+        "confusion_matrix": {
+          "tp": 27,
+          "fp": 75,
+          "fn": 89,
+          "tn": 36240
+        },
+        "grouped_alerts_30min": 16
+      }
+    ],
+    "selected_threshold": 0.5262483885102124,
+    "metrics_at_selected_threshold": {
+      "precision": 0.2647058823529412,
+      "recall": 0.23275862068965517,
+      "f1": 0.24770642201834864,
+      "accuracy": 0.9954983393263979,
+      "false_alerts": 75
+    }
+  },
+  "test_season": 2025,
+  "test_period": {
+    "timestamp_start": "2025-05-31T22:00:07.298000+00:00",
+    "timestamp_end": "2025-11-03T10:03:52.195000+00:00",
+    "metrics": {
+      "rows": 193061,
+      "positive_rows": 592,
+      "negative_rows": 192469,
+      "positive_rate": 0.003066388343580526,
+      "threshold": 0.5262483885102124,
+      "precision": 0.07234042553191489,
+      "recall": 0.028716216216216218,
+      "f1": 0.041112454655380895,
+      "pr_auc": 0.020237475861754048,
+      "roc_auc": 0.8753619352600552,
+      "confusion_matrix": {
+        "tp": 17,
+        "fp": 218,
+        "fn": 575,
+        "tn": 192251
+      },
+      "false_alerts_per_day": 1.4019057934078227,
+      "total_alerts_per_day": 1.511228722251552
+    },
+    "monthly_metrics": {
+      "2025-05": {
+        "rows": 96,
+        "positive_rows": 0,
+        "negative_rows": 96,
+        "positive_rate": 0.0,
+        "threshold": 0.5262483885102124,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.0,
+        "roc_auc": null,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 96
+        }
+      },
+      "2025-06": {
+        "rows": 25891,
+        "positive_rows": 50,
+        "negative_rows": 25841,
+        "positive_rate": 0.0019311729944768452,
+        "threshold": 0.5262483885102124,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.007999030092839842,
+        "roc_auc": 0.835662706551604,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 50,
+          "tn": 25841
+        }
+      },
+      "2025-07": {
+        "rows": 43413,
+        "positive_rows": 226,
+        "negative_rows": 43187,
+        "positive_rate": 0.005205813926703983,
+        "threshold": 0.5262483885102124,
+        "precision": 0.16666666666666666,
+        "recall": 0.07079646017699115,
+        "f1": 0.09937888198757763,
+        "pr_auc": 0.03852349332532997,
+        "roc_auc": 0.8198161586236107,
+        "confusion_matrix": {
+          "tp": 16,
+          "fp": 80,
+          "fn": 210,
+          "tn": 43107
+        }
+      },
+      "2025-08": {
+        "rows": 41185,
+        "positive_rows": 316,
+        "negative_rows": 40869,
+        "positive_rate": 0.007672696370037635,
+        "threshold": 0.5262483885102124,
+        "precision": 0.007194244604316547,
+        "recall": 0.0031645569620253164,
+        "f1": 0.004395604395604396,
+        "pr_auc": 0.020705073292592278,
+        "roc_auc": 0.8097552971813924,
+        "confusion_matrix": {
+          "tp": 1,
+          "fp": 138,
+          "fn": 315,
+          "tn": 40731
+        }
+      },
+      "2025-09": {
+        "rows": 40635,
+        "positive_rows": 0,
+        "negative_rows": 40635,
+        "positive_rate": 0.0,
+        "threshold": 0.5262483885102124,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.0,
+        "roc_auc": null,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 40635
+        }
+      },
+      "2025-10": {
+        "rows": 39085,
+        "positive_rows": 0,
+        "negative_rows": 39085,
+        "positive_rate": 0.0,
+        "threshold": 0.5262483885102124,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.0,
+        "roc_auc": null,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 39085
+        }
+      },
+      "2025-11": {
+        "rows": 2756,
+        "positive_rows": 0,
+        "negative_rows": 2756,
+        "positive_rate": 0.0,
+        "threshold": 0.5262483885102124,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.0,
+        "roc_auc": null,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "tn": 2756
+        }
+      }
+    },
+    "line_metrics": {
+      "1": {
+        "rows": 40916,
+        "positive_rows": 52,
+        "negative_rows": 40864,
+        "positive_rate": 0.0012708964708182619,
+        "threshold": 0.5262483885102124,
+        "precision": 0.1111111111111111,
+        "recall": 0.3076923076923077,
+        "f1": 0.16326530612244897,
+        "pr_auc": 0.0750000720225067,
+        "roc_auc": 0.8133524994729233,
+        "confusion_matrix": {
+          "tp": 16,
+          "fp": 128,
+          "fn": 36,
+          "tn": 40736
+        }
+      },
+      "2": {
+        "rows": 40805,
+        "positive_rows": 46,
+        "negative_rows": 40759,
+        "positive_rate": 0.0011273128293101335,
+        "threshold": 0.5262483885102124,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.013948885743316299,
+        "roc_auc": 0.9172239366712287,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 16,
+          "fn": 46,
+          "tn": 40743
+        }
+      },
+      "3": {
+        "rows": 39781,
+        "positive_rows": 441,
+        "negative_rows": 39340,
+        "positive_rate": 0.011085694175611473,
+        "threshold": 0.5262483885102124,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.03313709896166294,
+        "roc_auc": 0.8340766640497921,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 15,
+          "fn": 441,
+          "tn": 39325
+        }
+      },
+      "4": {
+        "rows": 40964,
+        "positive_rows": 49,
+        "negative_rows": 40915,
+        "positive_rate": 0.0011961722488038277,
+        "threshold": 0.5262483885102124,
+        "precision": 0.016666666666666666,
+        "recall": 0.02040816326530612,
+        "f1": 0.01834862385321101,
+        "pr_auc": 0.005381296686438108,
+        "roc_auc": 0.769798761494088,
+        "confusion_matrix": {
+          "tp": 1,
+          "fp": 59,
+          "fn": 48,
+          "tn": 40856
+        }
+      },
+      "5": {
+        "rows": 30595,
+        "positive_rows": 4,
+        "negative_rows": 30591,
+        "positive_rate": 0.00013074031704526885,
+        "threshold": 0.5262483885102124,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "pr_auc": 0.00019942317214131688,
+        "roc_auc": 0.6095951423621326,
+        "confusion_matrix": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 4,
+          "tn": 30591
+        }
+      }
+    },
+    "grouped_alerts_30min": 63
+  },
+  "limitations": [
+    "The model is fit on 2023 plus early 2024; later 2024 selects the threshold, and 2025 remains untouched for evaluation.",
+    "Sensor trends are based on row order within each line and season.",
+    "The test class is rare, so precision and false alerts per day should be reviewed alongside recall."
+  ]
+}

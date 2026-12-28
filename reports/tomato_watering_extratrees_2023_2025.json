@@ -1,0 +1,33 @@
+{
+  "model": "ExtraTreesClassifier",
+  "features": [
+    "electrical_conductivity",
+    "humidity",
+    "temperature",
+    "line"
+  ],
+  "training_years": [
+    2023,
+    2024
+  ],
+  "test_year": 2025,
+  "training_rows": 10000,
+  "test_rows": 5000,
+  "test_class_counts": {
+    "0": 2500,
+    "1": 2500
+  },
+  "threshold": 0.5,
+  "precision": 0.88558524651863,
+  "recall": 0.9412,
+  "f1": 0.9125460539073105,
+  "pr_auc": 0.9590256552087946,
+  "roc_auc": 0.9654161600000001,
+  "confusion_matrix": {
+    "tp": 2353,
+    "fp": 304,
+    "fn": 147,
+    "tn": 2196
+  },
+  "data_note": "Training and evaluation rows are synthetic samples derived from the available source examples; scores do not measure real-world performance."
+}

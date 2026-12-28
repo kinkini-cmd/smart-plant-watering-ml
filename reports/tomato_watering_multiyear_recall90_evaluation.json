@@ -1,0 +1,61 @@
+{
+  "model": "ExtraTrees with 2023 + early 2024 training; late 2024 threshold selection",
+  "data": "data/processed/tomato_valve_benchmark_2023_2025.csv",
+  "feature_names": [
+    "electrical_conductivity",
+    "humidity",
+    "temperature",
+    "line",
+    "electrical_conductivity_mean3",
+    "electrical_conductivity_delta2",
+    "electrical_conductivity_missing",
+    "humidity_mean3",
+    "humidity_delta2",
+    "humidity_missing",
+    "temperature_mean3",
+    "temperature_delta2",
+    "temperature_missing",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "train_seasons": [
+    2023,
+    2024
+  ],
+  "validation_season": 2024,
+  "test_season": 2025,
+  "fit_rows": 193616,
+  "fit_positive_labels": 1363,
+  "validation_rows": 36431,
+  "validation_positive_labels": 116,
+  "target_validation_recall": 0.9,
+  "threshold": 0.13302196633676516,
+  "validation_metrics": {
+    "precision": 0.023928896991795807,
+    "recall": 0.9051724137931034,
+    "f1": 0.04662522202486678
+  },
+  "test_metrics": {
+    "rows": 193061,
+    "positive_rows": 592,
+    "negative_rows": 192469,
+    "positive_rate": 0.003066388343580526,
+    "threshold": 0.13302196633676516,
+    "precision": 0.018804490284346685,
+    "recall": 0.5574324324324325,
+    "f1": 0.03638167686456094,
+    "pr_auc": 0.020237475861754048,
+    "roc_auc": 0.8753619352600552,
+    "confusion_matrix": {
+      "tp": 330,
+      "fp": 17219,
+      "fn": 262,
+      "tn": 175250
+    },
+    "false_alerts_per_day": 110.73126539765734,
+    "total_alerts_per_day": 112.85341636932972
+  },
+  "note": "2025 held out; 2023 has different valve hardware and higher positive rate, so review per-season results."
+}
