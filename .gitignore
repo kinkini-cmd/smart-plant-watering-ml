@@ -10,6 +10,7 @@ data/raw/
 data/interim/
 data/processed/*
 !data/processed/tomato_valve_benchmark.csv
+!data/processed/watering_quantity_candidates.csv
 
 # Keep the ANN artifact used by the advisory; omit older experimental models.
 models/*

@@ -1,0 +1,73 @@
+{
+  "best_config": "mlp_64_32",
+  "validation_comparison": {
+    "mlp_64_32": {
+      "validation_pr_auc": 0.1027033369693126,
+      "threshold": 0.02433813441934541,
+      "validation": {
+        "precision": 0.14705882352941177,
+        "recall": 0.25862068965517243,
+        "f1": 0.1875,
+        "accuracy": 0.9928632208833137,
+        "false_alerts": 174
+      }
+    },
+    "mlp_128_64_32": {
+      "validation_pr_auc": 0.04930806190216757,
+      "threshold": 0.023535043435490833,
+      "validation": {
+        "precision": 0.05201342281879195,
+        "recall": 0.5344827586206896,
+        "f1": 0.09480122324159021,
+        "accuracy": 0.9675002058686284,
+        "false_alerts": 1130
+      }
+    }
+  },
+  "test_metrics": {
+    "rows": 193061,
+    "positive_rows": 592,
+    "negative_rows": 192469,
+    "positive_rate": 0.003066388343580526,
+    "threshold": 0.02433813441934541,
+    "precision": 0.02527379949452401,
+    "recall": 0.10135135135135136,
+    "f1": 0.04045853000674309,
+    "pr_auc": 0.022896938726692895,
+    "roc_auc": 0.898749796913592,
+    "confusion_matrix": {
+      "tp": 60,
+      "fp": 2314,
+      "fn": 532,
+      "tn": 190155
+    },
+    "false_alerts_per_day": 14.880779843787623,
+    "total_alerts_per_day": 15.266625475000785
+  },
+  "features": [
+    "electrical_conductivity",
+    "humidity",
+    "temperature",
+    "line",
+    "electrical_conductivity_mean3",
+    "electrical_conductivity_delta2",
+    "electrical_conductivity_missing",
+    "humidity_mean3",
+    "humidity_delta2",
+    "humidity_missing",
+    "temperature_mean3",
+    "temperature_delta2",
+    "temperature_missing",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos",
+    "electrical_conductivity_std3",
+    "electrical_conductivity_delta1",
+    "humidity_std3",
+    "humidity_delta1",
+    "temperature_std3",
+    "temperature_delta1"
+  ],
+  "threshold": 0.02433813441934541
+}

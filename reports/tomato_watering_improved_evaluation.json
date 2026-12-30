@@ -1,0 +1,101 @@
+{
+  "best_model": "random_forest",
+  "validation_comparison": {
+    "logistic": {
+      "validation_pr_auc": 0.0581573502507323,
+      "threshold": 0.7903912005343184,
+      "validation": {
+        "precision": 0.08695652173913043,
+        "recall": 0.3275862068965517,
+        "f1": 0.13743218806509946,
+        "accuracy": 0.9869067552359254,
+        "false_alerts": 399
+      }
+    },
+    "random_forest": {
+      "validation_pr_auc": 0.38555618567454775,
+      "threshold": 0.56930554725821,
+      "validation": {
+        "precision": 0.5054945054945055,
+        "recall": 0.39655172413793105,
+        "f1": 0.4444444444444444,
+        "accuracy": 0.9968433476983888,
+        "false_alerts": 45
+      }
+    },
+    "extra_trees": {
+      "validation_pr_auc": 0.29124814464738075,
+      "threshold": 0.5588952534327457,
+      "validation": {
+        "precision": 0.43617021276595747,
+        "recall": 0.35344827586206895,
+        "f1": 0.3904761904761905,
+        "accuracy": 0.9964865087425544,
+        "false_alerts": 53
+      }
+    },
+    "hist_gb": {
+      "validation_pr_auc": 0.21116675923761652,
+      "threshold": 0.7423950929301174,
+      "validation": {
+        "precision": 0.2192513368983957,
+        "recall": 0.35344827586206895,
+        "f1": 0.2706270627062706,
+        "accuracy": 0.9939337377508166,
+        "false_alerts": 146
+      }
+    }
+  },
+  "test_metrics": {
+    "rows": 193061,
+    "positive_rows": 592,
+    "negative_rows": 192469,
+    "positive_rate": 0.003066388343580526,
+    "threshold": 0.56930554725821,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "pr_auc": 0.006268113644474465,
+    "roc_auc": 0.6873306238294885,
+    "confusion_matrix": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 592,
+      "tn": 192469
+    },
+    "false_alerts_per_day": 0.0,
+    "total_alerts_per_day": 0.0
+  },
+  "features": [
+    "electrical_conductivity",
+    "humidity",
+    "temperature",
+    "line",
+    "electrical_conductivity_mean3",
+    "electrical_conductivity_delta2",
+    "electrical_conductivity_missing",
+    "humidity_mean3",
+    "humidity_delta2",
+    "humidity_missing",
+    "temperature_mean3",
+    "temperature_delta2",
+    "temperature_missing",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos",
+    "electrical_conductivity_std3",
+    "electrical_conductivity_min3",
+    "electrical_conductivity_max3",
+    "electrical_conductivity_delta1",
+    "humidity_std3",
+    "humidity_min3",
+    "humidity_max3",
+    "humidity_delta1",
+    "temperature_std3",
+    "temperature_min3",
+    "temperature_max3",
+    "temperature_delta1"
+  ],
+  "threshold": 0.56930554725821
+}
