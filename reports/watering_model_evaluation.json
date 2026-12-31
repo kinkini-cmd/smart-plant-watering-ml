@@ -1,0 +1,184 @@
+{
+  "version": "1.0.0",
+  "model": "hist_gradient_boosting",
+  "threshold": 0.5,
+  "data": "data\\raw\\smart_plant_watering_synthetic_10000.csv",
+  "features": [
+    "humidity",
+    "temperature",
+    "electrical_conductivity",
+    "air_humidity",
+    "rainfall_mm",
+    "light_intensity_lux",
+    "days_since_last_watering",
+    "line",
+    "plant_type",
+    "growth_stage",
+    "soil_type",
+    "hour_sin",
+    "hour_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "train_metrics": {
+    "accuracy": 0.9966666666666667,
+    "precision": 0.9963357761492339,
+    "recall": 0.997,
+    "f1": 0.9966677774075309,
+    "roc_auc": 0.9999507777777779,
+    "confusion_matrix": {
+      "tp": 2991,
+      "fp": 11,
+      "fn": 9,
+      "tn": 2989
+    },
+    "counts": {
+      "pos": 3000,
+      "neg": 3000
+    }
+  },
+  "validation_metrics": {
+    "accuracy": 0.944,
+    "precision": 0.9457831325301205,
+    "recall": 0.942,
+    "f1": 0.9438877755511023,
+    "roc_auc": 0.987987,
+    "confusion_matrix": {
+      "tp": 942,
+      "fp": 54,
+      "fn": 58,
+      "tn": 946
+    },
+    "counts": {
+      "pos": 1000,
+      "neg": 1000
+    }
+  },
+  "test_metrics": {
+    "accuracy": 0.939,
+    "precision": 0.9452332657200812,
+    "recall": 0.932,
+    "f1": 0.9385699899295066,
+    "roc_auc": 0.98777,
+    "confusion_matrix": {
+      "tp": 932,
+      "fp": 54,
+      "fn": 68,
+      "tn": 946
+    },
+    "counts": {
+      "pos": 1000,
+      "neg": 1000
+    }
+  },
+  "regression": {
+    "model": "HistGradientBoostingRegressor",
+    "validation": {
+      "mae": 22.904447978125543,
+      "mse": 1693.1675809734675,
+      "rmse": 41.14811758724167,
+      "r2": 0.8902679833394149,
+      "predictions_sample": [
+        146.90143987084232,
+        124.78101219717368,
+        3.5423768935613364,
+        4.6918774774449785,
+        39.35574583698847
+      ],
+      "actual_sample": [
+        131.1,
+        83.9,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "test": {
+      "mae": 22.277083825708004,
+      "mse": 1590.2218900858807,
+      "rmse": 39.87758631218646,
+      "r2": 0.8948367741901836,
+      "predictions_sample": [
+        -0.5335717010005827,
+        195.87210322730226,
+        0.8703402923840263,
+        209.11790957405637,
+        -1.9192114678216337
+      ],
+      "actual_sample": [
+        0.0,
+        193.5,
+        0.0,
+        259.1,
+        0.0
+      ]
+    }
+  },
+  "feature_importance": [
+    [
+      "days_since_last_watering",
+      0.24218381133188113
+    ],
+    [
+      "humidity",
+      0.14149985807143103
+    ],
+    [
+      "rainfall_mm",
+      0.015766780398373294
+    ],
+    [
+      "electrical_conductivity",
+      0.011551882150493187
+    ],
+    [
+      "air_humidity",
+      0.006375255849308337
+    ],
+    [
+      "light_intensity_lux",
+      0.004218896068227585
+    ],
+    [
+      "plant_type_lettuce",
+      0.004109802697414966
+    ],
+    [
+      "plant_type_chili",
+      0.003957764732353941
+    ],
+    [
+      "plant_type_basil",
+      0.0036537096896145814
+    ],
+    [
+      "line_L3",
+      0.0028050514649731184
+    ],
+    [
+      "line_L1",
+      0.0020514503506202653
+    ],
+    [
+      "plant_type_tomato",
+      0.0014390300810743994
+    ],
+    [
+      "line_L2",
+      0.0011949297469587394
+    ],
+    [
+      "line_L4",
+      0.0008164685263859272
+    ],
+    [
+      "temperature",
+      4.9874218420153936e-05
+    ]
+  ],
+  "overfitting_check": {
+    "train_f1": 0.9966677774075309,
+    "val_f1": 0.9438877755511023,
+    "test_f1": 0.9385699899295066
+  }
+}

@@ -1,0 +1,6 @@
+test,status_code,response,pass
+valid,200,"{""plant_type"": ""tomato"", ""watering_required"": false, ""pump_status"": ""OFF"", ""water_quantity_ml"": 0.0, ""prediction_probability"": 0.0013, ""mode"": ""simulation""}",True
+missing_params,400,"{""error"": ""'temperature'""}",True
+invalid_type,400,"{""error"": ""could not convert string to float: 'abc'""}",True
+out_of_range,400,"{""error"": ""humidity out of range [0,100]""}",True
+repeated_5,200,,True

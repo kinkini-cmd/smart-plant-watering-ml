@@ -1,0 +1,11 @@
+import pandas as pd
+df = pd.read_csv('data/raw/smart_plant_watering_synthetic_10000.csv')
+print('SHAPE:', df.shape)
+print('COLUMNS:', list(df.columns))
+print('DTYPES:')
+print(df.dtypes)
+print('HEAD:')
+print(df.head(10))
+print('NULL COUNTS:')
+print(df.isna().sum())
+print('DUPLICATES:', df.duplicated().sum())
